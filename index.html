@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratyush Gautam — Web Developer, App Developer & Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0A0F1C;
+            --bg-elev: #111729;
+            --bg-elev-2: #151E32;
+            --text: #E6EAF2;
+            --text-muted: #9AA4B2;
+            --primary: #3B82F6;
+            --accent: #8B5CF6;
+            --card: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(17, 23, 41, 0.6);
+            --shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.6);
+            --radius: 16px;
+        }
+
+        [data-theme="light"] {
+            --bg: #F8FAFC;
+            --bg-elev: #FFFFFF;
+            --bg-elev-2: #F1F5F9;
+            --text: #0F172A;
+            --text-muted: #475569;
+            --card: rgba(255, 255, 255, 0.7);
+            --border: rgba(15, 23, 42, 0.08);
+            --glass: rgba(255, 255, 255, 0.7);
+            --shadow: 0 10px 40px -12px rgba(15, 23, 42, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask: radial-gradient(ellipse at center, black 40%, transparent 70%);
+            z-index: -2;
+            opacity: 0.4;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(59,130,246,0.15), rgba(139,92,246,0.1) 40%, transparent 70%);
+            filter: blur(60px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(1.8rem, 3.5vw, 2.75rem); margin-bottom: 1rem; }
+        h3 { font-size: 1.25rem; }
+
+        p { color: var(--text-muted); }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            width: 100%;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section { padding: 100px 0; position: relative; }
+        .section-head { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            background: linear-gradient(90deg, rgba(59,130,246,0.15), rgba(139,92,246,0.15));
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: saturate(180%) blur(16px);
+            background: var(--glass);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .logo {
+            font-family: 'Space Grotesk';
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+        }
+        .logo span { color: var(--primary); }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-actions { display: flex; gap: 12px; align-items: center; }
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px -4px rgba(59,130,246,0.5);
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px -6px rgba(59,130,246,0.6); }
+        
+        .btn-ghost {
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.2s;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+        .btn-ghost:hover { background: var(--bg-elev-2); transform: translateY(-1px); }
+
+        .icon-btn {
+            width: 40px; height: 40px;
+            display: grid; place-items: center;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .icon-btn:hover { color: var(--text); background: var(--bg-elev-2); }
+
+        .hamburger { display: none; }
+
+        /* HERO */
+        #hero { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 60px 0 100px; }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .hero-copy h1 {
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, var(--text) 0%, rgba(230,234,242,0.7) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        [data-theme="light"] .hero-copy h1 {
+            background: linear-gradient(180deg, #0F172A 0%, #334155 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-copy p {
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+        .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+        .social-row { display: flex; gap: 14px; }
+        .social-row a {
+            width: 40px; height: 40px; display: grid; place-items: center;
+            border: 1px solid var(--border); border-radius: 10px;
+            color: var(--text-muted); background: var(--card);
+            transition: all 0.2s;
+        }
+        .social-row a:hover { color: var(--text); transform: translateY(-2px); background: var(--bg-elev-2); }
+
+        .hero-visual {
+            position: relative;
+            height: 440px;
+            display: grid; place-items: center;
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.8;
+        }
+        .orb1 {
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, var(--primary), transparent 60%);
+            top: 10%; left: 10%;
+            animation: float1 8s ease-in-out infinite;
+        }
+        .orb2 {
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, var(--accent), transparent 60%);
+            bottom: 5%; right: 5%;
+            animation: float2 9s ease-in-out infinite;
+        }
+        @keyframes float1 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(20px,-20px) } }
+        @keyframes float2 { 0%,100% { transform: translate(0,0) } 50% { transform: translate(-20px,20px) } }
+
+        .glass-card {
+            position: absolute;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            padding: 20px;
+        }
+        .code-card {
+            width: 300px; top: 20px; right: 0;
+            animation: floatCard 6s ease-in-out infinite;
+        }
+        .metric-card {
+            width: 220px; bottom: 40px; left: 0;
+            animation: floatCard 6s ease-in-out infinite 1s;
+        }
+        @keyframes floatCard { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+
+        .code-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+        .dot:nth-child(1){ background: #ff5f57 } .dot:nth-child(2){ background: #febc2e } .dot:nth-child(3){ background: #28c840 }
+        .code-line { height: 8px; background: linear-gradient(90deg, var(--border), transparent); border-radius: 4px; margin: 8px 0; }
+        .code-line:nth-child(2){ width: 80% } .code-line:nth-child(3){ width: 60% } .code-line:nth-child(4){ width: 90% }
+
+        .metric-label { font-size: 0.8rem; color: var(--text-muted); }
+        .metric-value { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 700; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s, background 0.3s;
+            backdrop-filter: blur(12px);
+        }
+        .service-card:hover { transform: translateY(-4px); border-color: rgba(59,130,246,0.4); background: var(--bg-elev); }
+        .service-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: grid; place-items: center;
+            background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2));
+            border: 1px solid var(--border);
+            margin-bottom: 18px;
+            color: var(--primary);
+        }
+        .service-card h3 { margin-bottom: 8px; }
+        .service-card p { margin-bottom: 16px; font-size: 0.95rem; }
+        .service-list { list-style: none; margin-bottom: 20px; }
+        .service-list li {
+            font-size: 0.9rem; color: var(--text-muted);
+            padding: 6px 0; display: flex; gap: 8px; align-items: center;
+        }
+        .service-list li::before {
+            content: ""; width: 16px; height: 16px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%233B82F6'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z'/%3E%3C/svg%3E") no-repeat center;
+            flex-shrink: 0;
+        }
+        .price { font-family: 'Space Grotesk'; font-weight: 600; color: var(--text); }
+        .price span { color: var(--text-muted); font-size: 0.85rem; font-weight: 400; }
+
+        /* PROCESS */
+        .process-wrap { position: relative; }
+        .process-line {
+            position: absolute; top: 32px; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0.2; z-index: 0;
+        }
+        .process-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; z-index: 1;
+        }
+        .step {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 24px; text-align: center;
+            backdrop-filter: blur(12px);
+        }
+        .step-num {
+            width: 64px; height: 64px; margin: 0 auto 16px;
+            border-radius: 16px; display: grid; place-items: center;
+            font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.25rem;
+            background: var(--bg-elev); border: 1px solid var(--border);
+            color: var(--primary); position: relative;
+        }
+        .step-num::after {
+            content: ""; position: absolute; inset: -2px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 16px; z-index: -1; opacity: 0; transition: opacity 0.3s;
+        }
+        .step:hover .step-num::after { opacity: 1; }
+        .step:hover .step-num { color: white; }
+        .step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+        .step p { font-size: 0.9rem; }
+
+        /* WORK */
+        .filter-bar { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+        .filter-btn {
+            padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+            background: var(--card); color: var(--text-muted); font-size: 0.9rem; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--bg-elev); color: var(--text); border-color: rgba(59,130,246,0.5); }
+        
+        .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .work-card {
+            background: var(--bg-elev); border: 1px solid var(--border);
+            border-radius: var(--radius); overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .work-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .work-img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            min-height: 220px;
+            overflow: hidden;
+            background: var(--bg-elev-2);
+            display: block;
+        }
+        .work-img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+        .work-card:hover .work-img img { transform: scale(1.05); }
+        .work-body { padding: 18px 20px 20px; }
+        .work-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .work-tag { font-size: 0.75rem; color: var(--primary); background: rgba(59,130,246,0.1); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(59,130,246,0.2); }
+        .work-result { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+        .work-title { font-family: 'Space Grotesk'; font-weight: 600; margin-bottom: 4px; }
+        .work-tech { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+        }
+        .skill {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 18px; text-align: center;
+            font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+            transition: all 0.2s;
+        }
+        .skill:hover { color: var(--text); border-color: rgba(59,130,246,0.4); transform: translateY(-2px); }
+
+        /* TESTIMONIALS */
+        .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testi {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 28px; backdrop-filter: blur(12px);
+        }
+        .stars { color: #F59E0B; display: flex; gap: 2px; margin-bottom: 14px; }
+        .testi p { color: var(--text); margin-bottom: 16px; }
+        .testi-author { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: grid; place-items: center; color: white; font-weight: 600; font-size: 0.9rem; }
+        .author-info h4 { font-size: 0.95rem; font-weight: 600; }
+        .author-info span { font-size: 0.8rem; color: var(--text-muted); }
+
+        /* PRICING */
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+        .price-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column;
+            backdrop-filter: blur(12px); position: relative;
+        }
+        .price-card.featured {
+            background: linear-gradient(180deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+            border-color: rgba(59,130,246,0.4);
+            transform: scale(1.02);
+            box-shadow: var(--shadow);
+        }
+        .price-badge {
+            position: absolute; top: -12px; right: 24px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 4px 10px; border-radius: 999px;
+        }
+        .price-head h3 { margin-bottom: 4px; }
+        .price-head p { font-size: 0.9rem; margin-bottom: 20px; }
+        .price-amount { font-family: 'Space Grotesk'; font-size: 2.5rem; font-weight: 700; margin-bottom: 24px; }
+        .price-amount span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+        .price-features { list-style: none; margin-bottom: 28px; flex-grow: 1; }
+        .price-features li { padding: 8px 0; font-size: 0.92rem; color: var(--text-muted); display: flex; gap: 10px; }
+        .price-features li::before { content: "✓"; color: var(--primary); font-weight: 600; }
+
+        /* ABOUT */
+        .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+        .about-copy p { font-size: 1.05rem; margin-bottom: 24px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 20px; text-align: center;
+        }
+        .stat-num { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; }
+        .contact-form {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 28px; backdrop-filter: blur(12px);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+        label { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+        input, select, textarea {
+            padding: 12px 14px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--bg-elev);
+            color: var(--text); font-family: inherit; font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+        textarea { min-height: 120px; resize: vertical; }
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .info-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 22px; backdrop-filter: blur(12px);
+        }
+        .info-card h4 { margin-bottom: 8px; }
+        .info-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+        /* FOOTER */
+        footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* FLOATING WIDGETS */
+        .floating-widgets {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .floating-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            color: var(--text);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+        }
+
+        .floating-btn.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 32px -8px rgba(59,130,246,0.4);
+            background: var(--bg-elev);
+        }
+
+        .floating-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .floating-tooltip {
+            position: absolute;
+            right: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            box-shadow: var(--shadow);
+        }
+
+        .floating-btn:hover .floating-tooltip {
+            opacity: 1;
+        }
+
+        /* Tips Popup */
+        .tips-popup {
+            position: fixed;
+            bottom: 120px;
+            right: 24px;
+            width: 280px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .tips-popup.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .tips-popup::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 24px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid var(--glass);
+        }
+
+        .tips-popup::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            right: 24px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid var(--border);
+            z-index: -1;
+        }
+
+        .tips-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .tips-content {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .tips-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-elev-2);
+            border: none;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            transition: all 0.2s;
+        }
+
+        .tips-close:hover {
+            background: var(--border);
+            color: var(--text);
+        }
+
+        /* Floating Achievement Badges */
+        .floating-badges {
+            position: fixed;
+            top: 100px;
+            right: 24px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .badge {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 8px 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.5s ease;
+            cursor: default;
+        }
+
+        .badge.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .badge-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin-right: 8px;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Floating Social Widget */
+        .social-widget {
+            position: fixed;
+            top: 50%;
+            right: 24px;
+            transform: translateY(-50%);
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-widget.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .social-widget-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .social-widget-item:hover {
+            background: var(--bg-elev);
+            color: var(--text);
+            transform: translateX(-4px);
+        }
+
+        .social-widget-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .social-widget-text {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+            .hero-visual { height: 360px; order: -1; }
+            .work-grid { grid-template-columns: repeat(2, 1fr); }
+            .skills-grid { grid-template-columns: repeat(4, 1fr); }
+            .testi-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .price-card.featured { transform: none; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-line { display: none; }
+        }
+
+        @media (max-width: 720px) {
+            section { padding: 72px 0; }
+            .nav-links {
+                position: fixed; inset: 72px 16px auto 16px;
+                background: var(--glass); border: 1px solid var(--border);
+                border-radius: 16px; padding: 16px; flex-direction: column; gap: 0;
+                backdrop-filter: blur(20px); box-shadow: var(--shadow);
+                transform: translateY(-10px); opacity: 0; pointer-events: none; transition: all 0.2s;
+            }
+            .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+            .nav-links a { padding: 12px 8px; width: 100%; border-radius: 8px; }
+            .nav-links a:hover { background: var(--bg-elev-2); }
+            .hamburger { display: grid; }
+            .services-grid { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: repeat(3, 1fr); }
+            .form-row { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .hero-ctas { width: 100%; }
+            .btn-primary, .btn-ghost { flex: 1; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a href="#" class="logo">Craftly Digital<span></span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </button>
+                <a href="#contact" class="btn-primary">Hire Me</a>
+                <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO -->
+        <section id="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1>I build websites, apps & brands that get noticed.</h1>
+                    <p>Freelance Web Developer • App Developer • Content Creator • Social Media Marketer based in Delhi, India.</p>
+                    <div class="hero-ctas">
+                        <a href="#work" class="btn-primary">View My Work →</a>
+                        <a href="#contact" class="btn-ghost">Book a Call</a>
+                    </div>
+                    <div class="social-row">
+                        <a href="https://github.com/pratyushgautam" aria-label="GitHub" title="GitHub" target="_blank">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.754-1.333-1.754-1.09-.745.082-.73.082-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/in/pratyush-gautam" aria-label="LinkedIn" title="LinkedIn" target="_blank">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 11 0-4.12 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/pratyushgautam" aria-label="Instagram" title="Instagram" target="_blank">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+                        </a>
+                        <a href="https://youtube.com/@pratyushgautam" aria-label="YouTube" title="YouTube" target="_blank">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6 3.5-6 3.5z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                    <div class="orb orb1"></div>
+                    <div class="orb orb2"></div>
+                    <div class="glass-card code-card">
+                        <div class="code-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                        <div class="code-line"></div>
+                        <div class="code-line"></div>
+                        <div class="code-line"></div>
+                        <div class="code-line" style="width:70%"></div>
+                    </div>
+                    <div class="glass-card metric-card">
+                        <div class="metric-label">Projects Delivered</div>
+                        <div class="metric-value">80+</div>
+                        <div class="metric-label">Avg. rating 4.9/5</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Services</span>
+                    <h2>Everything you need to launch & grow</h2>
+                    <p>End-to-end product and marketing, engineered for speed and results.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3>Web Development</h3>
+                        <p>Custom, fast, SEO-ready sites with React, Next.js, WordPress, Shopify.</p>
+                        <ul class="service-list">
+                            <li>Landing pages & marketing sites</li>
+                            <li>Next.js / React web apps</li>
+                            <li>WordPress & Shopify stores</li>
+                        </ul>
+                        <div class="price"><span>Starting at</span> ₹5,000</div>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
+                        <h3>App Development</h3>
+                        <p>Cross-platform iOS & Android apps with Flutter & React Native.</p>
+                        <ul class="service-list">
+                            <li>MVP to production</li>
+                            <li>Firebase / Supabase backend</li>
+                            <li>App Store publishing</li>
+                        </ul>
+                        <div class="price"><span>Starting at</span> ₹15,000</div>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <h3>Content Creation</h3>
+                        <p>Scripts, blogs, reels, YouTube videos that tell your story.</p>
+                        <ul class="service-list">
+                            <li>Short-form reels & shorts</li>
+                            <li>YouTube scripting & editing</li>
+                            <li>SEO blogs & case studies</li>
+                        </ul>
+                        <div class="price"><span>Starting at</span> ₹10,000</div>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        </div>
+                        <h3>Social Media Marketing</h3>
+                        <p>Growth strategy, ads, analytics for Instagram, LinkedIn, YouTube.</p>
+                        <ul class="service-list">
+                            <li>Content calendar & design</li>
+                            <li>Meta & Google Ads</li>
+                            <li>Analytics & growth reports</li>
+                        </ul>
+                        <div class="price"><span>Starting at</span> ₹12,000/mo</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section id="process">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Process</span>
+                    <h2>From idea to impact in 4 steps</h2>
+                </div>
+                <div class="process-wrap">
+                    <div class="process-line"></div>
+                    <div class="process-grid">
+                        <div class="step reveal">
+                            <div class="step-num">01</div>
+                            <h3>Discover</h3>
+                            <p>Goals, audience, competitors. Clear scope & timeline.</p>
+                        </div>
+                        <div class="step reveal">
+                            <div class="step-num">02</div>
+                            <h3>Design</h3>
+                            <p>Wireframes, UI, content plan. You approve before build.</p>
+                        </div>
+                        <div class="step reveal">
+                            <div class="step-num">03</div>
+                            <h3>Develop</h3>
+                            <p>Pixel-perfect build with weekly demos & feedback.</p>
+                        </div>
+                        <div class="step reveal">
+                            <div class="step-num">04</div>
+                            <h3>Deliver</h3>
+                            <p>Launch, handoff, analytics. 30-day support included.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK -->
+        <section id="work">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Featured Work</span>
+                    <h2>Recent projects that shipped</h2>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="web">Web</button>
+                    <button class="filter-btn" data-filter="app">App</button>
+                    <button class="filter-btn" data-filter="content">Content</button>
+                    <button class="filter-btn" data-filter="social">Social</button>
+                </div>
+                <div class="work-grid" id="workGrid">
+                    <article class="work-card reveal" data-category="web">
+                        <div class="work-img"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1200&auto=format&fit=crop" alt="D2C Fashion Store" loading="lazy"></div>
+                        <div class="work-body">
+                            <div class="work-meta"><span class="work-tag">Web • Shopify</span><span class="work-result">+230% traffic</span></div>
+                            <div class="work-title">Aura — D2C Fashion Store</div>
+                            <div class="work-tech">Shopify, Liquid, Klaviyo</div>
+                        </div>
+                    </article>
+                    <article class="work-card reveal" data-category="web">
+                        <div class="work-img"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200&auto=format&fit=crop" alt="SaaS Dashboard" loading="lazy"></div>
+                        <div class="work-body">
+                            <div class="work-meta"><span class="work-tag">Web • Next.js</span><span class="work-result">40% faster</span></div>
+                            <div class="work-title">Metric — SaaS Dashboard</div>
+                            <div class="work-tech">Next.js, Tailwind, Supabase</div>
+                        </div>
+                    </article>
+                    <article class="work-card reveal" data-category="app">
+                        <div class="work-img"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=1200&auto=format&fit=crop" alt="Fintech app" loading="lazy"></div>
+                        <div class="work-body">
+                            <div class="work-meta"><span class="work-tag">App • Flutter</span><span class="work-result">50K downloads</span></div>
+                            <div class="work-title">PayLoop — Fintech Wallet</div>
+                            <div class="work-tech">Flutter, Firebase, Razorpay</div>
+                        </div>
+                    </article>
+                    <article class="work-card reveal" data-category="app">
+                        <div class="work-img"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop" alt="Food delivery app" loading="lazy"></div>
+                        <div class="work-body">
+                            <div class="work-meta"><span class="work-tag">App • React Native</span><span class="work-result">4.8 rating</span></div>
+                            <div class="work-title">Bite — Food Delivery</div>
+                            <div class="work-tech">React Native, Node.js, Maps</div>
+                        </div>
+                    </article>
+                    <article class="work-card reveal" data-category="content">
+                        <div class="work-img"><img src="https://images.unsplash.com/photo-1611162616305-c69af7590b97?q=80&w=1200&auto=format&fit=crop" alt="YouTube setup" loading="lazy"></div>
+                        <div class="work-body">
+                            <div class="work-meta"><span class="work-tag">Content • YouTube</span><span class="work-result">2M views</span></div>
+                            <div class="work-title">Creator Blueprint Series</div>
+                            <div class="work-tech">Scripting, Premiere Pro, Thumbnails</div>
+                        </div>
+                    </article>
+                    <article class="work-card reveal" data-category="social">
+                        <div class="work-img"><img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?q=80&w=1200&auto=format&fit=crop" alt="Instagram growth" loading="lazy"></div>
+                        <div class="work-body">
+                            <div class="work-meta"><span class="work-tag">Social • Instagram</span><span class="work-result">+180K followers</span></div>
+                            <div class="work-title">D2C Brand Growth</div>
+                            <div class="work-tech">Reels, Ads, UGC</div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Skills & Tools</span>
+                    <h2>Tech I use daily</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill reveal">HTML5</div>
+                    <div class="skill reveal">CSS3</div>
+                    <div class="skill reveal">JavaScript</div>
+                    <div class="skill reveal">React</div>
+                    <div class="skill reveal">Next.js</div>
+                    <div class="skill reveal">Flutter</div>
+                    <div class="skill reveal">Figma</div>
+                    <div class="skill reveal">WordPress</div>
+                    <div class="skill reveal">Shopify</div>
+                    <div class="skill reveal">Premiere Pro</div>
+                    <div class="skill reveal">Canva</div>
+                    <div class="skill reveal">Meta Ads</div>
+                    <div class="skill reveal">Google Ads</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Testimonials</span>
+                    <h2>Clients love the work</h2>
+                </div>
+                <div class="testi-grid">
+                    <div class="testi reveal">
+                        <div class="stars">★★★★★</div>
+                        <p>"Delivered our Next.js site in 3 weeks. Performance score 98, leads up 3x. Super responsive and professional."</p>
+                        <div class="testi-author">
+                            <div class="avatar">AS</div>
+                            <div class="author-info"><h4>Ananya Sharma</h4><span>Founder, Aura</span></div>
+                        </div>
+                    </div>
+                    <div class="testi reveal">
+                        <div class="stars">★★★★★</div>
+                        <p>"App went from idea to 50K downloads in 4 months. Flutter build is smooth, analytics integrated perfectly."</p>
+                        <div class="testi-author">
+                            <div class="avatar">RV</div>
+                            <div class="author-info"><h4>Rohan Verma</h4><span>CEO, PayLoop</span></div>
+                        </div>
+                    </div>
+                    <div class="testi reveal">
+                        <div class="stars">★★★★★</div>
+                        <p>"Our Instagram grew from 12K to 192K in 6 months. Reels strategy and ads ROAS 4.2x. Highly recommend."</p>
+                        <div class="testi-author">
+                            <div class="avatar">PK</div>
+                            <div class="author-info"><h4>Priya Kapoor</h4><span>D2C Brand</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Pricing</span>
+                    <h2>Simple, transparent packages</h2>
+                    <p>Monthly retainers for growth. One-time builds available.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card reveal">
+                        <div class="price-head">
+                            <h3>Starter</h3>
+                            <p>For creators & solopreneurs</p>
+                        </div>
+                        <div class="price-amount">₹35,000<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>1-page Webflow/Framer site</li>
+                            <li>8 social posts + 2 reels</li>
+                            <li>Basic SEO setup</li>
+                            <li>Monthly report</li>
+                        </ul>
+                        <a href="#contact" class="btn-ghost">Get Started</a>
+                    </div>
+                    <div class="price-card featured reveal">
+                        <span class="price-badge">Most Popular</span>
+                        <div class="price-head">
+                            <h3>Growth</h3>
+                            <p>For startups & D2C brands</p>
+                        </div>
+                        <div class="price-amount">₹75,000<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>Next.js or Shopify site</li>
+                            <li>16 posts + 4 reels + ads</li>
+                            <li>Blog (4 articles/mo)</li>
+                            <li>Landing page A/B tests</li>
+                            <li>Dedicated Slack support</li>
+                        </ul>
+                        <a href="#contact" class="btn-primary">Choose Growth</a>
+                    </div>
+                    <div class="price-card reveal">
+                        <div class="price-head">
+                            <h3>Premium</h3>
+                            <p>For scaling teams</p>
+                        </div>
+                        <div class="price-amount">₹1,50,000<span>/mo</span></div>
+                        <ul class="price-features">
+                            <li>Web + App maintenance</li>
+                            <li>Full content engine (YouTube)</li>
+                            <li>Paid ads management (₹5L+)</li>
+                            <li>CRO & analytics</li>
+                            <li>Weekly strategy calls</li>
+                        </ul>
+                        <a href="#contact" class="btn-ghost">Talk to Me</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-copy reveal">
+                    <span class="eyebrow">About</span>
+                    <h2>Hi, I'm Pratyush Gautam</h2>
+                    <p>4+ years helping startups and creators in India and globally ship fast, look premium, and grow consistently. I blend code, design, and storytelling — so your product not only works, but wins attention.</p>
+                    <p>Based in Delhi, working with teams across US, UK, UAE, and India. Available for freelance and long-term partnerships.</p>
+                </div>
+                <div class="stats reveal">
+                    <div class="stat">
+                        <div class="stat-num">80+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">45+</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-num">4.9</div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Contact</span>
+                    <h2>Let's build something great</h2>
+                    <p>Tell me about your project — I'll reply within 12 hours.</p>
+                </div>
+                <div class="contact-grid">
+                    <form class="contact-form reveal" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="name">Name</label>
+                                <input id="name" name="name" type="text" placeholder="Pratyush" required>
+                            </div>
+                            <div class="form-field">
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" placeholder="you@company.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-field">
+                                <label for="service">Service</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Select...</option>
+                                    <option>Web Development</option>
+                                    <option>App Development</option>
+                                    <option>Content Creation</option>
+                                    <option>Social Media Marketing</option>
+                                    <option>Full Package</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="budget">Budget (INR)</label>
+                                <select id="budget" name="budget">
+                                    <option value="">Select...</option>
+                                    <option>₹25k - ₹50k</option>
+                                    <option>₹50k - ₹1L</option>
+                                    <option>₹1L - ₹2L</option>
+                                    <option>₹2L+</option>
+                                    <option>Monthly retainer</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label for="message">Project details</label>
+                            <textarea id="message" name="message" placeholder="What are you building? Timeline? Goals?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width:100%">Send Message →</button>
+                    </form>
+                    <div class="contact-info">
+                        <div class="info-card reveal">
+                            <h4>Prefer chat?</h4>
+                            <p>Quick questions? DM me on WhatsApp and I'll jump on.</p>
+                            <div class="info-actions">
+                                <a href="https://wa.me/919999999999?text=Hi%2C%20I%20need%20help%20with%20a%20project" target="+91-8743829986" class="btn-primary">WhatsApp</a>
+                                <a href="mailto:pratyush181997@gmail.com" class="btn-ghost">Email</a>
+                            </div>
+                        </div>
+                        <div class="info-card reveal">
+                            <h4>Book a 20-min call</h4>
+                            <p>Free discovery call to discuss scope, timeline, and fit.</p>
+                            <div class="info-actions">
+                                <a href="#" class="btn-ghost">Calendly Link →</a>
+                            </div>
+                        <div class="info-card reveal">
+                            <h4>Location</h4>
+                            <p>Delhi, India • Available IST 10am-8pm • Remote worldwide</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© <span id="year"></span> Pratyush Gautam. All rights reserved. Built with ♥ in Delhi.</p>
+        </div>
+    </footer>
+
+    <div id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>Message sent! I'll reply soon.</span>
+    </div>
+
+    <!-- Floating Widgets -->
+    <div class="floating-widgets">
+        <div class="floating-btn" id="backToTop" style="display: none;">
+            <div class="floating-tooltip">Back to top</div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="18 15 12 9 6 15"/>
+            </svg>
+        </div>
+        <div class="floating-btn" id="contactFloat">
+            <div class="floating-tooltip">Quick contact</div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+        </div>
+        <div class="floating-btn" id="tipsFloat">
+            <div class="floating-tooltip">Quick tips</div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Floating Achievement Badges -->
+    <div class="floating-badges">
+        <div class="badge" id="badge1">
+            <span class="badge-icon">🚀</span>
+            4+ Years Experience
+        </div>
+        <div class="badge" id="badge2">
+            <span class="badge-icon">⭐</span>
+            4.9/5 Client Rating
+        </div>
+        <div class="badge" id="badge3">
+            <span class="badge-icon">💼</span>
+            80+ Projects Done
+        </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Floating Social Widget -->
+    <div class="social-widget" id="socialWidget">
+        <div class="social-widget-item" data-platform="github">
+            <svg class="social-widget-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.333-1.754-1.333-1.754-1.09-.745.082-.73.082-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span class="social-widget-text">View my code</span>
+        </div>
+        <div class="social-widget-item" data-platform="linkedin">
+            <svg class="social-widget-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 11 0-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/>
+            </svg>
+            <span class="social-widget-text">Connect with me</span>
+        </div>
+        <div class="social-widget-item" data-platform="youtube">
+            <svg class="social-widget-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5.8 31 31 0 0 0-.5-5.8zM9.75 15.5v-7l6 3.5-6 3.5z"/>
+            </svg>
+            <span class="social-widget-text">Watch my videos</span>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) html.setAttribute('data-theme', savedTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger?.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Portfolio filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const workCards = document.querySelectorAll('.work-card');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                workCards.forEach(card => {
+                    const show = filter === 'all' || card.dataset.category === filter;
+                    card.style.display = show ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Form toast
+        const form = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+        form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+            form.reset();
+        });
+
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Floating Widgets Functionality
+        const backToTopBtn = document.getElementById('backToTop');
+        const contactFloatBtn = document.getElementById('contactFloat');
+        const tipsFloatBtn = document.getElementById('tipsFloat');
+        const tipsPopup = document.getElementById('tipsPopup');
+        const tipsClose = document.getElementById('tipsClose');
+        const tipsContent = document.getElementById('tipsContent');
+        const socialWidget = document.getElementById('socialWidget');
+        const socialWidgetItems = document.querySelectorAll('.social-widget-item');
+        const floatingBtns = document.querySelectorAll('.floating-btn');
+        const badges = document.querySelectorAll('.badge');
+        const progressFill = document.getElementById('progressFill');
+
+        // Tips data
+        const tips = [
+            "Welcome! I'm Pratyush, a full-stack developer specializing in modern web technologies. Feel free to explore my work!",
+            "Did you know? I've worked with 45+ clients globally, from startups to established brands.",
+            "Pro tip: I use React, Next.js, and Flutter for building fast, scalable applications.",
+            "Fun fact: My projects have helped clients achieve up to 3x increase in leads and conversions!",
+            "Need a website or app? I offer end-to-end development from concept to launch.",
+            "Check out my process: Discover → Design → Develop → Deliver in just 4 steps!",
+            "I specialize in creating SEO-ready websites that rank well on Google.",
+            "Beyond coding, I help with content creation and social media marketing strategies."
+        ];
+
+        let currentTipIndex = 0;
+
+        // Show/hide floating buttons on scroll
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Show back to top button after scrolling down
+            if (scrollTop > 300) {
+                backToTopBtn.style.display = 'grid';
+                setTimeout(() => backToTopBtn.classList.add('visible'), 100);
+            } else {
+                backToTopBtn.classList.remove('visible');
+                setTimeout(() => backToTopBtn.style.display = 'none', 300);
+            }
+
+            // Show contact button with delay
+            if (scrollTop > 100) {
+                setTimeout(() => contactFloatBtn.classList.add('visible'), 500);
+            } else {
+                contactFloatBtn.classList.remove('visible');
+            }
+
+            // Update progress bar
+            const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = (scrollTop / documentHeight) * 100;
+            progressFill.style.width = scrolled + '%';
+
+            // Show badges at different scroll positions
+            const sections = ['#services', '#work', '#skills', '#testimonials'];
+            sections.forEach((section, index) => {
+                const element = document.querySelector(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.8 && rect.bottom > 0) {
+                        if (badges[index]) {
+                            setTimeout(() => badges[index].classList.add('visible'), index * 200);
+                        }
+                    }
+                }
+            });
+
+            lastScrollTop = scrollTop;
+        });
+
+        // Back to top functionality
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact float button functionality
+        contactFloatBtn.addEventListener('click', () => {
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Add a subtle pulse animation
+            contactFloatBtn.style.animation = 'pulse 0.6s ease';
+            setTimeout(() => contactFloatBtn.style.animation = '', 600);
+        });
+
+        // Tips float button functionality
+        tipsFloatBtn.addEventListener('click', () => {
+            // Cycle through tips
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            tipsContent.textContent = tips[currentTipIndex];
+            
+            // Show popup
+            tipsPopup.classList.add('visible');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                tipsPopup.classList.remove('visible');
+            }, 5000);
+        });
+
+        // Close tips popup
+        tipsClose.addEventListener('click', () => {
+            tipsPopup.classList.remove('visible');
+        });
+
+        // Close tips popup when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!tipsPopup.contains(e.target) && !tipsFloatBtn.contains(e.target)) {
+                tipsPopup.classList.remove('visible');
+            }
+        });
+
+        // Add pulse animation for contact button
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Show social widget on page load and hero interaction
+        const heroSection = document.getElementById('hero');
+        let socialWidgetTimeout;
+
+        const showSocialWidget = () => {
+            clearTimeout(socialWidgetTimeout);
+            socialWidget.classList.add('visible');
+        };
+
+        const hideSocialWidget = () => {
+            socialWidgetTimeout = setTimeout(() => {
+                socialWidget.classList.remove('visible');
+            }, 2000); // Increased delay to 2 seconds
+        };
+
+        // Show on page load
+        setTimeout(() => {
+            showSocialWidget();
+            setTimeout(() => hideSocialWidget(), 3000); // Auto-hide after 3 seconds
+        }, 1000);
+
+        heroSection.addEventListener('mouseenter', showSocialWidget);
+        heroSection.addEventListener('mouseleave', hideSocialWidget);
+
+        // Also show on scroll to hero
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop < 300) { // Increased range
+                showSocialWidget();
+            } else {
+                hideSocialWidget();
+            }
+        });
+
+        // Social widget click handlers
+        socialWidgetItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const platform = item.dataset.platform;
+                let url = '#';
+                
+                switch(platform) {
+                    case 'github':
+                        url = 'https://github.com/pratyushgautam'; // Replace with your actual GitHub username
+                        break;
+                    case 'linkedin':
+                        url = 'https://linkedin.com/in/pratyush-gautam'; // Replace with your actual LinkedIn profile
+                        break;
+                    case 'youtube':
+                        url = 'https://youtube.com/@pratyushgautam'; // Replace with your actual YouTube channel
+                        break;
+                }
+                
+                if (url !== '#') {
+                    window.open(url, '_blank');
+                }
+                
+                // Add click animation
+                item.style.transform = 'scale(0.95)';
+                setTimeout(() => item.style.transform = '', 150);
+            });
+        });
+    </script>
+</body>
+</html>
